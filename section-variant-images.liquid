@@ -1,0 +1,56 @@
+{%- comment -%}
+  VARIANT IMAGE AUTOMATOR — LiquidShop
+  Headless script that hooks into the theme's NATIVE product gallery
+  and filters the existing images based on the variant's Alt Text.
+{%- endcomment -%}
+
+{%- if section.settings.product != blank -%}
+  {%- assign product = section.settings.product -%}
+{%- endif -%}
+
+{%- if product != blank -%}
+  <script type="application/json" data-via-config>
+    {
+      "productUrl": {{ product.url | append: '.js' | json }},
+      "optionIndex": {{ section.settings.filter_option | json }}
+    }
+  </script>
+
+  {%- comment -%} Include the headless JavaScript {%- endcomment -%}
+  <script src="{{ 'variant-images.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Variant Image Automator",
+  "tag": "section",
+  "class": "via-section-headless",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "This is a headless script. It automatically finds your theme's native product gallery and filters the images based on the Alt Text. It will not display any custom gallery HTML."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product (Preview only)",
+      "info": "Only needed if testing on a non-product template."
+    },
+    {
+      "type": "range",
+      "id": "filter_option",
+      "label": "Filter by option position",
+      "info": "0 = Option 1 (usually Color), 1 = Option 2, 2 = Option 3",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Variant Image Automator"
+    }
+  ]
+}
+{% endschema %}
